@@ -25,7 +25,7 @@ export const createV2MemoryPlugin = (
   setup: async (ctx) => {
     const options = ctx.options as PluginOptions
     const stores = createStores(
-      join(ctx.location.directory, ".opencode", "memory"),
+      join(ctx.location.project.canonical, ".opencode", "memory"),
       resolveGlobalDirectory(),
     )
     const definitions = createTools(stores) as Record<string, ToolDefinition>
