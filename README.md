@@ -32,10 +32,17 @@ The root package entry point now uses the v2 `{ id, setup }` contract. Use `/v1/
 
 ## Storage
 
-- Project memories: `<ctx.location.directory>/.opencode/memory/*.logfmt`
+- Project memories (v2): `<ctx.location.project.canonical>/.opencode/memory/*.logfmt`
 - Global memories: `~/.config/opencode/simple-memory/*.logfmt`
 
-Project storage is always derived from the directory captured when the plugin instance starts. Neither the HTTP API nor a tool accepts a project filesystem path.
+The v2 plugin uses the project's canonical directory supplied by OpenCode at setup.
+Subdirectories, linked worktrees and explicitly associated workspaces share that store.
+An unassociated plain directory keeps its own store. Independent clones can have
+different canonical directories. Neither the HTTP API nor a tool accepts a project filesystem path.
+
+Before upgrading, back up any existing folder-local stores. The plugin does not
+move records automatically. When combining stores for the same project, check
+the deletion logs and resolve conflicting versions before resuming writes.
 
 Each full record contains:
 
